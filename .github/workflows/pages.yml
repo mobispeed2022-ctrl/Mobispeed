@@ -31,14 +31,6 @@ jobs:
         run: |
           mkdir public
           cp index.html public/index.html
-          python3 - <<'PY'
-          from pathlib import Path
-          page = Path("public/index.html")
-          html = page.read_text()
-          html = html.replace(",models={", ",modelOptions={", 1)
-          html = html.replace("const modelsData=models;", "const modelsData=modelOptions;", 1)
-          page.write_text(html)
-          PY
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
